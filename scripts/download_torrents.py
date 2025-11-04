@@ -1,12 +1,18 @@
+#!/usr/bin/env python3
+import argparse
 from qbittorrentapi import Client, LoginFailed
 
 def main():
     """
-    Connects to the qBittorrent client and adds two torrents for download.
+    Connects to the qBittorrent client and adds torrents for download.
     """
+    parser = argparse.ArgumentParser(description="Add torrents to qBittorrent.")
+    parser.add_argument('magnets', nargs='+', help="One or more magnet links to download.")
+    parser.add_argument('--save_path', default='/home/john/ftpfiles/qbit/downloads/', help="The path to save the downloaded files.")
+    args = parser.parse_args()
+
     try:
         # --- Connection Details ---
-        # If your WebUI is on a different host or port, change it here.
         host = 'localhost'
         port = 8080
         username = 'john'
@@ -16,7 +22,7 @@ def main():
         client = Client(host=host, port=port, username=username, password=password)
 
         # Log in to the client. This is required.
-        client.auth_log_in() # Use auth_log_in() for qbittorrentapi
+        client.auth_log_in()
 
         print("Successfully connected to qBittorrent.")
 
@@ -29,20 +35,12 @@ def main():
         print("Please ensure the qBittorrent WebUI is running and that the host and port are correct.")
         return
 
-    # --- Torrent Details ---
-    magnets = [
-        'magnet:?xt=urn:btih:cdc3ecb86e4bf6ec55878a30062c6f80e09e2bba', # Episode 4
-        'magnet:?xt=urn:btih:1c0785def9474afd56524943cab623361dcffa7a'  # Episode 5
-    ]
-    save_path = '/home/john/ftpfiles/qbit/downloads/'
-
     # --- Add Torrents ---
     try:
-        print(f"Adding {len(magnets)} torrents...")
-        # The add method can take a list of links and a save path
-        client.torrents_add(urls=magnets, save_path=save_path) # Use torrents_add for qbittorrentapi
+        print(f"Adding {len(args.magnets)} torrent(s)...")
+        client.torrents_add(urls=args.magnets, save_path=args.save_path)
 
-        print("\nTorrents added successfully!")
+        print("\nTorrent(s) added successfully!")
         print("You can check the download progress in your qBittorrent client.")
 
     except Exception as e:
