@@ -54,26 +54,51 @@ pip install playwright qbittorrent-api
 playwright install chromium
 ```
 
-4. **配置 qBittorrent**
+4. **配置 qBittorrent WebUI**
 
-确保 qBittorrent WebUI 已启用：
-- 打开 qBittorrent
-- 前往 `工具` → `选项` → `Web UI`
-- 勾选 `启用 Web 用户界面`
-- 设置端口为 `8080`（或修改 `download_torrents.py` 中的配置）
-- 设置用户名和密码
+**⚠️ 重要：必须启用 WebUI 才能使用脚本下载功能**
 
-5. **修改配置文件**
+qBittorrent WebUI 是脚本与 qBittorrent 通信的唯一方式。无论使用 GUI 版本还是 NOX 版本，都必须启用 WebUI。
 
-编辑 `download_torrents.py`，更新连接信息：
+**启用步骤：**
 
-```python
-qbt_client = qbittorrentapi.Client(
-    host='localhost:8080',
-    username='your_username',
-    password='your_password'
-)
+1. 打开 qBittorrent 客户端
+2. 前往 `工具` → `选项` → `Web UI`
+3. 勾选 `启用 Web 用户界面（远程控制）`
+4. **身份验证设置**：
+   - 设置用户名（例如：`admin`）
+   - 设置密码（建议使用强密码）
+5. **连接设置**：
+   - 端口：`8080`（默认，可自定义）
+   - IP 地址：`*`（允许所有接口访问）
+   - 如果仅本机使用，可设置为 `127.0.0.1`
+6. **安全建议**：
+   - 勾选 `对本地主机上的客户端跳过身份验证`（可选，方便本机使用）
+   - 不要将 WebUI 暴露到公网，避免安全风险
+7. 点击 `应用` 保存设置
+
+**验证 WebUI 是否启用：**
+打开浏览器访问 `http://localhost:8080`，如果能看到登录页面则说明配置成功。
+
+5. **配置环境变量**
+
+复制 `.env.example` 并重命名为 `.env`：
+
+```bash
+cp .env.example .env
 ```
+
+编辑 `.env` 文件，填入你的 qBittorrent WebUI 连接信息：
+
+```bash
+QBIT_HOST=localhost
+QBIT_PORT=8080
+QBIT_USERNAME=your_username
+QBIT_PASSWORD=your_password
+DOWNLOAD_PATH=/home/john/ftpfiles/qbit/downloads/
+```
+
+**注意：** `.env` 文件包含敏感信息，已被添加到 `.gitignore` 中，不会被提交到 Git 仓库。
 
 ## 🚀 使用方法
 

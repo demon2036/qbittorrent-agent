@@ -38,10 +38,19 @@
 - **已下载集数**: 01
 - **字幕组**: 未标注
 
+### Hazure Waku no Joutai Ijou Skill / 靠废柴技能【状态异常】成为最强的我将蹂躏一切
+- **已下载集数**: 01-12（全集，4个版本）
+- **字幕组**: 7³ACG, DBD-Raws, LoliHouse, 沸羊羊制作
+- **备注**:
+  - 7³ACG: BDrip 1080p x265 FLAC 2.0，14.8GB，简繁双语字幕
+  - DBD-Raws: BDrip 1080p HEVC 10bit FLAC，17.0GB，简繁外挂字幕（最高质量）
+  - LoliHouse: WebRip 1080p HEVC 10bit AAC，7.0GB，简繁内封字幕
+  - 沸羊羊制作: CR WebRip 1080p HEVC 10bit AAC，4.8GB，简繁内封字幕（最小体积）
+
 ### COLORFUL STAGE! The Movie - A Miku Who Can't Sing
 - **类型**: 剧场版
 - **字幕组**: Meekoo
 
 ---
 
-**最后更新**: 2025-11-03 (添加《海贼王》第 1148 集 - 黒ネズミたち中文版)
+**最后更新**: 2025-11-05 (添加《靠废柴技能【状态异常】成为最强的我将蹂躏一切》全12集 - 4个版本：7³ACG、DBD-Raws、LoliHouse、沸羊羊制作)

@@ -50,12 +50,12 @@
 
     **命令格式:**
     ```bash
-python scripts/nyaa_scraper.py
+    python scripts/nyaa_scraper.py "动漫罗马音名称"
     ```
 
     **示例：查找《海贼王》(One Piece) 最新一集**
     ```bash
-    python nyaa_scraper.py "One Piece"
+    python scripts/nyaa_scraper.py "One Piece"
     ```
 
 2.  **分析结果**：查看返回的列表，确认当前最新的剧集编号、标题以及发布组。这一步主要是为了“侦察”，而不是直接下载。
@@ -72,19 +72,19 @@ python scripts/nyaa_scraper.py
 
 **命令格式:**
 ```bash
-python scraper.py "动漫中文名 字幕组名"
+python scripts/scraper.py "动漫中文名 字幕组名"
 ```
 
 **示例：**
 ```bash
 # 查找桜都字幕组的《弹珠汽水瓶里的千岁同学》
-python scraper.py "弹珠汽水瓶里的千岁同学 桜都"
+python scripts/scraper.py "弹珠汽水瓶里的千岁同学 桜都"
 
 # 查找喵萌奶茶屋的《间谍过家家》
-python scraper.py "间谍过家家 喵萌"
+python scripts/scraper.py "间谍过家家 喵萌"
 
 # 查找澄空学园的资源
-python scraper.py "弹珠汽水瓶里的千岁同学 澄空"
+python scripts/scraper.py "弹珠汽水瓶里的千岁同学 澄空"
 ```
 
 **优点：**
@@ -104,13 +104,13 @@ python scraper.py "弹珠汽水瓶里的千岁同学 澄空"
 
 **命令格式:**
 ```bash
-python scraper.py "动漫中文名"
+python scripts/scraper.py "动漫中文名"
 ```
 **注意：** MioBT 不是搜索引擎，请使用准确的中文动漫名称，不要添加"动画"等无关词语。
 
 **示例：查找《海贼王》**
 ```bash
-python scraper.py "海贼王"
+python scripts/scraper.py "海贼王"
 ```
 
 **筛选结果**：
@@ -126,12 +126,12 @@ python scraper.py "海贼王"
 ```bash
 # 1. 复制详情链接，例如: https://mikanani.me/Home/Episode/xxxxxxxx
 # 2. 运行命令提取 hash
-python scraper.py "https://mikanani.me/Home/Episode/xxxxxxxx"
+python scripts/scraper.py "https://mikanani.me/Home/Episode/xxxxxxxx"
 ```
 
 **示例 (从 Nyaa 提取):**
 ```bash
-python nyaa_scraper.py "https://nyaa.si/view/xxxxxxx"
+python scripts/nyaa_scraper.py "https://nyaa.si/view/xxxxxxx"
 ```
 
 脚本将输出每个资源的 `infohash` 和相关信息。
@@ -209,7 +209,7 @@ python nyaa_scraper.py "https://nyaa.si/view/xxxxxxx"
 
 3. **执行下载脚本**：
    ```bash
-   python3 /home/john/ftpfiles/qbit/download_torrents.py
+   python3 scripts/download_torrents.py "magnet:?xt=urn:btih:<INFOHASH>"
    ```
 
 4. **确认下载状态**：脚本执行后会输出添加结果，确认种子已成功添加到 qBittorrent 队列。
@@ -221,7 +221,8 @@ python nyaa_scraper.py "https://nyaa.si/view/xxxxxxx"
   pip install qbittorrent-api
   ```
 - `download_torrents.py` 通过 qBittorrent WebUI API 工作，兼容 GUI 和 NOX 版本
-- 脚本使用的连接信息：
+- 脚本从 `.env` 文件读取连接配置，请确保已正确配置 `.env` 文件
+- 默认连接信息（如未配置 `.env`）：
   - 主机: `localhost:8080`
   - 用户名: `john`
   - 密码: `john2036`
@@ -232,7 +233,7 @@ python nyaa_scraper.py "https://nyaa.si/view/xxxxxxx"
 
 **示例 (从 Nyaa 提取):**
 ```bash
-python nyaa_scraper.py "https://nyaa.si/view/xxxxxxx"
+python scripts/nyaa_scraper.py "https://nyaa.si/view/xxxxxxx"
 ```
 
 通过这个流程，可以最大化地保证你能既快又好地获取到想要的动漫资源。

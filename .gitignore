@@ -4,3 +4,9 @@
 
 # Ignore the downloads directory
 downloads/
+
+# Ignore environment variables file (contains sensitive information)
+.env
+
+# Allow .env.example to be committed
+!.env.example

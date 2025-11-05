@@ -1,22 +1,42 @@
 #!/usr/bin/env python3
 import argparse
+import os
+from pathlib import Path
 from qbittorrentapi import Client, LoginFailed
+
+def load_env():
+    """
+    Load environment variables from .env file if it exists.
+    """
+    env_path = Path(__file__).parent.parent / '.env'
+    if env_path.exists():
+        with open(env_path, 'r') as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith('#') and '=' in line:
+                    key, value = line.split('=', 1)
+                    os.environ[key.strip()] = value.strip()
 
 def main():
     """
     Connects to the qBittorrent client and adds torrents for download.
     """
+    # Load environment variables from .env file
+    load_env()
+
     parser = argparse.ArgumentParser(description="Add torrents to qBittorrent.")
     parser.add_argument('magnets', nargs='+', help="One or more magnet links to download.")
-    parser.add_argument('--save_path', default='/home/john/ftpfiles/qbit/downloads/', help="The path to save the downloaded files.")
+    parser.add_argument('--save_path',
+                       default=os.getenv('DOWNLOAD_PATH', '/home/john/ftpfiles/qbit/downloads/'),
+                       help="The path to save the downloaded files.")
     args = parser.parse_args()
 
     try:
-        # --- Connection Details ---
-        host = 'localhost'
-        port = 8080
-        username = 'john'
-        password = 'john2036'
+        # --- Connection Details from Environment Variables ---
+        host = os.getenv('QBIT_HOST', 'localhost')
+        port = int(os.getenv('QBIT_PORT', '8080'))
+        username = os.getenv('QBIT_USERNAME', 'john')
+        password = os.getenv('QBIT_PASSWORD', 'john2036')
 
         # Connect to the client
         client = Client(host=host, port=port, username=username, password=password)
