@@ -10,3 +10,7 @@ downloads/
 
 # Allow .env.example to be committed
 !.env.example
+
+# Ignore Python cache
+__pycache__/
+*.pyc
